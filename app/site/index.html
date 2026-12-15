@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Open a GLB file and inspect the 3D model in your browser.">
+  <title>GLB Viewer</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script type="importmap">
+    {"imports":{"three":"./vendor/three/build/three.module.js","three/addons/":"./vendor/three/examples/jsm/"}}
+  </script>
+  <script type="module" src="./viewer.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Zm0 9 8-4.5M12 12 4 7.5m8 4.5v9"/></svg></span><span>GLB Viewer</span></div>
+    <span class="private-note"><span aria-hidden="true"></span> Your files stay on this device</span>
+  </header>
+  <main class="workspace">
+    <div class="intro">
+      <h1>3D model viewer</h1>
+      <p>Open a .glb file to rotate, zoom, and inspect it from any angle.</p>
+    </div>
+    <div class="layout">
+      <section class="stage" id="stage" aria-label="Interactive 3D model">
+        <div class="stage-bar">
+          <span class="model-name"><span class="model-indicator" aria-hidden="true"></span><span id="model-name">Sample model</span></span>
+          <div class="stage-actions">
+            <button type="button" class="primary" id="compact-open" disabled>Open GLB</button>
+            <button type="button" class="quiet" id="full-screen" disabled>Fullscreen</button>
+          </div>
+        </div>
+        <div id="viewport" class="viewport" aria-describedby="controls-help"></div>
+        <div class="stage-footer" id="controls-help">
+          <span><b>Drag</b> to orbit</span><span><b>Scroll</b> to zoom</span><span><b>Right-drag</b> to pan</span>
+        </div>
+        <div class="drop-overlay" id="drop-overlay" hidden>Drop your .glb file</div>
+      </section>
+      <aside class="sidebar">
+        <section class="panel">
+          <h2>Open a model</h2>
+          <div class="dropzone" id="dropzone">
+            <svg class="file-icon" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M9 4h9l6 6v18H9zM18 4v7h6M13 19h7m-3.5-3.5v7"/></svg>
+            <p>Drop a <strong>.glb</strong> file here</p>
+            <button type="button" class="primary" id="choose-file" disabled>Choose file</button>
+            <input type="file" accept=".glb,model/gltf-binary" id="file-input" hidden>
+          </div>
+          <p role="status" aria-live="polite" class="feedback" id="feedback" hidden></p>
+          <noscript><p>Enable JavaScript to use the 3D viewer.</p></noscript>
+        </section>
+        <section class="panel">
+          <h2>View</h2>
+          <div class="view-grid">
+            <button type="button" data-view="front" disabled>Front</button>
+            <button type="button" data-view="side" disabled>Side</button>
+            <button type="button" data-view="top" disabled>Top</button>
+            <button type="button" data-view="fit" disabled>Reset view</button>
+          </div>
+          <button id="animation" type="button" hidden>Play animation</button>
+        </section>
+      </aside>
+    </div>
+  </main>
+</body>
+</html>
